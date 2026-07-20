@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniShop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🛍 MiniShop</h1>
+    <p>Votre boutique en ligne</p>
+</header>
+
+<section class="products">
+
+    <div class="product">
+        <img src="https://picsum.photos/250?1" alt="">
+        <h2>Casque Audio</h2>
+        <p class="price">99 DT</p>
+        <button onclick="addToCart('Casque Audio',99)">
+            Ajouter au panier
+        </button>
+    </div>
+
+    <div class="product">
+        <img src="https://picsum.photos/250?2" alt="">
+        <h2>Souris Gamer</h2>
+        <p class="price">59 DT</p>
+        <button onclick="addToCart('Souris Gamer',59)">
+            Ajouter au panier
+        </button>
+    </div>
+
+    <div class="product">
+        <img src="https://picsum.photos/250?3" alt="">
+        <h2>Clavier RGB</h2>
+        <p class="price">120 DT</p>
+        <button onclick="addToCart('Clavier RGB',120)">
+            Ajouter au panier
+        </button>
+    </div>
+
+</section>
+
+<section class="cart">
+
+    <h2>🛒 Panier</h2>
+
+    <ul id="cartList"></ul>
+
+    <h3>Total : <span id="total">0</span> DT</h3>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
