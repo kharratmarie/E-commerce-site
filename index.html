@@ -1,178 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopSphere - E-commerce</title>
+
+    <title>MiniShop</title>
+
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
 </head>
+
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <div class="nav">
-                <div class="logo">
-                    <h2>ShopSphere</h2>
-                </div>
-                <nav class="main-nav">
-                    <a href="#" onclick="showSection('home')">Home</a>
-                    <a href="#" onclick="showSection('shop')">Shop</a>
-                    <a href="#" onclick="showSection('categories')">Categories</a>
-                    <a href="#" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</a>
-                </nav>
-                <div class="search-bar">
-                    <input type="text" id="search-input" placeholder="Search products..." onkeyup="searchProducts()">
-                    <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
-                </div>
-                <div class="user-actions">
-                    <button onclick="toggleAccountModal()"><i class="fas fa-user"></i></button>
-                </div>
-            </div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+
+        <div class="logo">
+            <i class="fa-solid fa-store"></i>
+            MiniShop
         </div>
+
+        <nav>
+
+            <a href="#">Home</a>
+            <a href="#products">Products</a>
+            <a href="#">Categories</a>
+            <a href="#">About</a>
+
+        </nav>
+
+        <div class="nav-buttons">
+
+            <button id="darkModeBtn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button id="cartBtn">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
     </header>
 
-    <!-- Hero -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Welcome to ShopSphere</h1>
-            <p>Discover premium products at unbeatable prices</p>
-            <button onclick="showSection('shop')" class="cta-btn">Shop Now</button>
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+                Discover Amazing Products
+            </h1>
+
+            <p>
+
+                Shop electronics, accessories and gaming equipment at the best
+                prices.
+
+            </p>
+
+            <a href="#products" class="shopBtn">
+
+                Shop Now
+
+            </a>
+
         </div>
+
     </section>
 
-    <!-- Shop Section -->
-    <section id="shop" class="shop-section hidden">
-        <div class="container">
-            <div class="filters">
-                <div class="category-filter">
-                    <h3>Categories</h3>
-                    <select id="category-select" onchange="filterProducts()">
-                        <option value="">All</option>
-                        <option value="electronics">Electronics</option>
-                        <option value="fashion">Fashion</option>
-                        <option value="home">Home & Kitchen</option>
-                        <option value="beauty">Beauty</option>
-                    </select>
-                </div>
-                <div class="price-filter">
-                    <h3>Price Range</h3>
-                    <input type="range" id="price-range" min="0" max="500" value="500" oninput="filterProducts()">
-                    <span id="price-value">$500</span>
-                </div>
-            </div>
-            
-            <div class="products-grid" id="products-grid">
-                <!-- Populated by JS -->
-            </div>
-        </div>
+    <!-- ================= SEARCH ================= -->
+
+    <section class="controls">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+        >
+
+        <select id="categoryFilter">
+
+            <option value="All">
+                All Categories
+            </option>
+
+            <option value="Laptop">
+                Laptop
+            </option>
+
+            <option value="Phone">
+                Phone
+            </option>
+
+            <option value="Gaming">
+                Gaming
+            </option>
+
+            <option value="Accessories">
+                Accessories
+            </option>
+
+        </select>
+
     </section>
 
-    <!-- Categories Section -->
-    <section id="categories" class="categories-section hidden">
-        <div class="container">
-            <h2>Shop by Category</h2>
-            <div class="categories-grid" id="categories-grid">
-                <!-- Populated by JS -->
-            </div>
+    <!-- ================= PRODUCTS ================= -->
+
+    <section id="products">
+
+        <h2>
+
+            Featured Products
+
+        </h2>
+
+        <div id="productContainer">
+
+            <!-- Products generated by JavaScript -->
+
         </div>
+
     </section>
 
-    <!-- Product Modal -->
-    <div id="product-modal" class="modal hidden">
-        <div class="modal-content">
-            <span class="close" onclick="closeModal()">&times;</span>
-            <div class="modal-body">
-                <div class="modal-image" id="modal-image"></div>
-                <div class="modal-info">
-                    <h2 id="modal-name"></h2>
-                    <p id="modal-description"></p>
-                    <p class="price" id="modal-price"></p>
-                    <button onclick="addToCartFromModal()" class="add-to-cart-btn">Add to Cart</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- ================= CART ================= -->
 
-    <!-- Cart Sidebar -->
-    <div id="cart-sidebar" class="cart-sidebar hidden">
+    <aside id="cart">
+
         <div class="cart-header">
-            <h2>Your Cart</h2>
-            <span class="close" onclick="toggleCart()">&times;</span>
-        </div>
-        <div id="cart-items" class="cart-items">
-            <!-- Populated by JS -->
-        </div>
-        <div class="cart-total">
-            <p>Total: $<span id="cart-total">0</span></p>
-            <button onclick="checkout()" class="checkout-btn">Proceed to Checkout</button>
-        </div>
-    </div>
 
-    <!-- Account Modal -->
-    <div id="account-modal" class="modal hidden">
-        <div class="modal-content">
-            <span class="close" onclick="toggleAccountModal()">&times;</span>
-            <div class="auth-tabs">
-                <button onclick="switchTab(0)" class="tab-btn active">Login</button>
-                <button onclick="switchTab(1)" class="tab-btn">Register</button>
-            </div>
-            <div id="login-form">
-                <input type="email" id="login-email" placeholder="Email" value="user@example.com">
-                <input type="password" id="login-pass" placeholder="Password" value="password">
-                <button onclick="login()">Login</button>
-            </div>
-            <div id="register-form" class="hidden">
-                <input type="text" id="reg-name" placeholder="Full Name">
-                <input type="email" id="reg-email" placeholder="Email">
-                <input type="password" id="reg-pass" placeholder="Password">
-                <button onclick="register()">Register</button>
-            </div>
-            <p id="auth-message"></p>
-        </div>
-    </div>
+            <h2>
 
-    <!-- Checkout Modal -->
-    <div id="checkout-modal" class="modal hidden">
-        <div class="modal-content">
-            <span class="close" onclick="closeCheckoutModal()">&times;</span>
-            <h2>Checkout</h2>
-            <form id="checkout-form">
-                <div class="form-group">
-                    <label>Shipping Address</label>
-                    <input type="text" id="address" placeholder="123 Main St" required>
-                </div>
-                <div class="form-group">
-                    <label>Card Number</label>
-                    <input type="text" id="card" placeholder="4242 4242 4242 4242" maxlength="19" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Expiry</label>
-                        <input type="text" id="expiry" placeholder="12/28" required>
-                    </div>
-                    <div class="form-group">
-                        <label>CVC</label>
-                        <input type="text" id="cvc" placeholder="123" maxlength="3" required>
-                    </div>
-                </div>
-                <button type="button" onclick="completeOrder()" class="checkout-btn">Pay Now</button>
-            </form>
-        </div>
-    </div>
+                Shopping Cart
 
-    <!-- Footer -->
+            </h2>
+
+            <button id="closeCart">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div id="cartItems">
+
+            <p>
+
+                Your cart is empty.
+
+            </p>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <h3>
+
+                Total :
+
+                <span id="cartTotal">
+
+                    0 DT
+
+                </span>
+
+            </h3>
+
+            <button id="checkoutBtn">
+
+                Checkout
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= FOOTER ================= -->
+
     <footer>
-        <div class="container">
-            <p>&copy; 2026 ShopSphere. All rights reserved.</p>
-            <div class="footer-links">
-                <a href="#">About</a>
-                <a href="#">Contact</a>
-                <a href="#">Privacy</a>
-            </div>
-        </div>
+
+        <p>
+
+            © 2026 MiniShop
+
+            | Built with HTML, CSS & JavaScript
+
+        </p>
+
     </footer>
 
+    <!-- ================= SCRIPT ================= -->
+
     <script src="script.js"></script>
+
 </body>
+
 </html>
